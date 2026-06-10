@@ -3,7 +3,7 @@
         'name' => 'ryanwelcher/advanced-query-loop',
         'pretty_version' => 'dev-trunk',
         'version' => 'dev-trunk',
-        'reference' => '4ba3c2cf4f6dc5e71453dfb0d0c398ca29915d2b',
+        'reference' => '0d9f2965b8fd5eb113a9cf74b8b4543ae85ff1c7',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'ryanwelcher/advanced-query-loop' => array(
             'pretty_version' => 'dev-trunk',
             'version' => 'dev-trunk',
-            'reference' => '4ba3c2cf4f6dc5e71453dfb0d0c398ca29915d2b',
+            'reference' => '0d9f2965b8fd5eb113a9cf74b8b4543ae85ff1c7',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
