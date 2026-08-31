@@ -18,6 +18,7 @@ return array(
     'AdvancedQueryLoop\\Traits\\Multiple_Posts' => $baseDir . '/includes/Traits/Multiple_Posts.php',
     'AdvancedQueryLoop\\Traits\\OrderBy' => $baseDir . '/includes/Traits/OrderBy.php',
     'AdvancedQueryLoop\\Traits\\Post_Parent' => $baseDir . '/includes/Traits/Post_Parent.php',
+    'AdvancedQueryLoop\\Traits\\Query_Id' => $baseDir . '/includes/Traits/Query_Id.php',
     'AdvancedQueryLoop\\Traits\\Tax_Query' => $baseDir . '/includes/Traits/Tax_Query.php',
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
 );

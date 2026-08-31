@@ -39,6 +39,7 @@ class ComposerStaticInit2c7947baa07b931fce151839e3d6ffbe
         'AdvancedQueryLoop\\Traits\\Multiple_Posts' => __DIR__ . '/../..' . '/includes/Traits/Multiple_Posts.php',
         'AdvancedQueryLoop\\Traits\\OrderBy' => __DIR__ . '/../..' . '/includes/Traits/OrderBy.php',
         'AdvancedQueryLoop\\Traits\\Post_Parent' => __DIR__ . '/../..' . '/includes/Traits/Post_Parent.php',
+        'AdvancedQueryLoop\\Traits\\Query_Id' => __DIR__ . '/../..' . '/includes/Traits/Query_Id.php',
         'AdvancedQueryLoop\\Traits\\Tax_Query' => __DIR__ . '/../..' . '/includes/Traits/Tax_Query.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
     );
