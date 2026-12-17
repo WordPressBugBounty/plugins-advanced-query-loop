@@ -2,8 +2,8 @@
 Contributors: welcher
 Tags: Query Loop, Custom Queries, Advanced Queries, Post Meta, Taxonomy
 Requires at least: 6.7
-Tested up to: 7.1
-Stable tag: 5.0.0
+Tested up to: 7.2
+Stable tag: 6.0.0
 Requires PHP: 7.4
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -53,7 +53,7 @@ Take full control over which posts appear in your query:
 ==== 🚫 Intelligent Post Exclusion ====
 
 Keep your queries clean and relevant:
-* **Exclude current post**: Automatically hide the post being viewed
+* **Exclude current post**: Automatically hide the post being viewed (uses core's toggle on WordPress 7.1+)
 * **Exclude a list of posts**: Curate a list of posts to exclude from the query
 
 ==== 🔍 Advanced Post Meta Queries ====
@@ -94,6 +94,13 @@ Sort your content exactly how you want:
 * **Enable caching**: Store query results in a transient for one hour to reduce database load on subsequent page loads. The caching toggle is unavailable when the order is set to Random, and switching to Random order will clear any existing caching setting
 * **Efficient queries**: Optimized database queries for better performance
 
+==== 🎭 Dynamic Placeholders ====
+
+Use values like Current Post ID, Author ID, Logged-in User ID, Current Term ID, or Current Date in meta queries: pick one from the Meta Value field's Insert dynamic value menu, or type values as usual.
+* **Built-in placeholders**: Current post, parent, author, user, and archive term IDs; the current date (YYYY-MM-DD or YYYYMMDD), date and time, time, and timestamp; current year, month, day, hour, and week; and dates 1, 3, 6, or 12 months in the past or future, all in the site timezone
+* **Editor preview**: See resolved values in the block editor before publishing
+* **Extensible**: Register custom placeholders with simple PHP filters. [See the documentation and examples](https://github.com/ryanwelcher/advanced-query-loop/blob/trunk/extending-aql.md#dynamic-placeholders)
+
 ==== 🆔 Query Identifier ====
 
 Give any AQL block a unique Query ID from the AQL: Advanced panel. Developers can then target that specific block with the `aql_query_vars` filter to modify its query arguments in code without affecting other Query Loop blocks on the page.
@@ -123,7 +130,7 @@ add_filter(
 * `'taxonomy_query_builder'` - Advanced taxonomy queries
 * `'post_meta_query'` - Meta field queries
 * `'post_order'` - Sorting options
-* `'exclude_current_post'` - Current post exclusion
+* `'exclude_current_post'` - Current post exclusion (deprecated: only affects the legacy toggle, not core's toggle on WordPress 7.1+)
 * `'exclude_posts'` - Exclude a curated list of posts
 * `'include_posts'` - Manual post inclusion
 * `'child_items_only'` - Child post filtering
@@ -132,6 +139,7 @@ add_filter(
 * `'pagination'` - Pagination controls
 * `'enable_caching'` - Query result caching
 * `'query_id'` - Query identifier for targeting a specific block in the `aql_query_vars` filter
+* `'hide_empty'` - Hide the entire block when the query has no results
 
 ==== Developer-Friendly ====
 
@@ -166,6 +174,12 @@ Advanced Query Loop is built with developers in mind:
 4. Streamline the performance for each query.
 
 == Changelog ==
+= 6.0.0 =
+* Hand the Exclude current post control over to core's Query Loop toggle (`excludeCurrent`) on WordPress 7.1+, migrating the legacy `exclude_current` setting automatically when a block is edited. The AQL toggle remains for older sites and for existing blocks that can't be migrated, such as those in synced patterns.
+* Keep exclusions core has already applied (its Exclude current toggle and exclude list) when AQL's Exclude posts or legacy Exclude current post controls are also set, instead of overwriting them.
+* Fix the legacy Exclude current post setting hiding an unrelated post on archive, search and latest posts templates.
+* New: Dynamic placeholders for query values ({aql:current_post_id}, {aql:current_post_parent_id}, {aql:author_id}, {aql:user_id}, {aql:current_term_id}, {aql:current_date}, {aql:current_date_compact}, {aql:current_datetime}, {aql:current_time}, {aql:current_timestamp}, current year/month/day/hour/week, and dates 1 to 12 months in the past or future) with an editor picker, plus aql_resolve_placeholder / aql_placeholder_list filters for extenders. Props @roborourke for the date function idea in #158.
+
 = 5.0.0 =
 * Bump Tested up to for WordPress 7.1.
 * Raise the minimum supported WordPress version to 6.7.
@@ -173,6 +187,7 @@ Advanced Query Loop is built with developers in mind:
 * Order by multiple properties (primary + secondary sort), including meta values, for non-inherited queries.
 * Reorganize inspector controls into grouped panels (AQL: Post, Taxonomy, Meta, Date, Order by, Performance, Advanced).
 * Add an "AQL: Extensions" panel for third-party controls (formerly inside "Advanced Query Settings"), shown only when extensions are registered.
+* Inherited queries use the same trailing "AQL: Extensions" panel (replacing the always-visible "Advanced Query Settings" panel), shown only when extensions are registered.
 * Split date filters into separate Dynamic range and Date relationship options.
 
 = 4.4.1 =

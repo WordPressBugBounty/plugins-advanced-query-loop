@@ -30,7 +30,11 @@ Choose the posts you want to display manually or only the children of the curren
 
 #### Exclude current post
 
-Remove the current post from the query.
+Core's Query Loop block provides an **Exclude current** toggle as of WordPress 7.1, and AQL migrates its legacy `exclude_current` setting to it when a block is edited. AQL still provides its own toggle on older sites, and for existing blocks that can't be migrated, such as those in synced patterns.
+
+#### Exclude password protected posts
+
+Remove password protected posts from the query results.
 
 #### Exclude posts list
 
@@ -71,6 +75,10 @@ Improve the performance of the query by disabling pagination.
 
 Store query results in a transient for one hour to reduce database load on subsequent page loads. The caching toggle is unavailable when the order is set to Random, and switching to Random order will clear any existing caching setting. Found in the **AQL: Performance** panel.
 
+#### Dynamic Placeholders
+
+Use values like Current Post ID, Current Post Parent ID, Author ID, Logged-in User ID, Current Term ID, Current Date, Current Date and Time, Current Time, Current Timestamp, the current year/month/day/hour/week, and dates 1, 3, 6, or 12 months in the past or future in meta queries: pick one from the Meta Value field's Insert dynamic value menu, or type values as usual. All dates use the site timezone, and a compact `YYYYMMDD` date is available for ACF date fields.
+
 ## Filtering the available controls
 
 It is possible to remove controls from AQL using the `aql_allowed_controls` filter. The filter receives a single parameter containing an array of allowed controls. This can be modified to remove the control from the UI and stop processing the associated query param.
@@ -100,7 +108,8 @@ add_filter(
 -   `'taxonomy_query_builder'`
 -   `'post_meta_query'`
 -   `'post_order'`
--   `'exclude_current_post'`
+-   `'exclude_current_post'` (deprecated: only affects the legacy toggle, not core's toggle on WordPress 7.1+)
+-   `'exclude_password_protected'`
 -   `'exclude_posts'`
 -   `'include_posts'`
 -   `'child_items_only'`
@@ -109,6 +118,7 @@ add_filter(
 -   `'pagination'`
 -   `'enable_caching'`
 -   `'query_id'`
+-   `'hide_empty'`
 
 ## Extending AQL
 

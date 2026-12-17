@@ -6,11 +6,13 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
+    'AdvancedQueryLoop\\Placeholder_Resolver' => $baseDir . '/includes/Placeholder_Resolver.php',
     'AdvancedQueryLoop\\Query_Params_Generator' => $baseDir . '/includes/Query_Params_Generator.php',
     'AdvancedQueryLoop\\Traits\\Date_Query' => $baseDir . '/includes/Traits/Date_Query.php',
     'AdvancedQueryLoop\\Traits\\Disable_Pagination' => $baseDir . '/includes/Traits/Disable_Pagination.php',
     'AdvancedQueryLoop\\Traits\\Enable_Caching' => $baseDir . '/includes/Traits/Enable_Caching.php',
     'AdvancedQueryLoop\\Traits\\Exclude_Current' => $baseDir . '/includes/Traits/Exclude_Current.php',
+    'AdvancedQueryLoop\\Traits\\Exclude_Password_Protected' => $baseDir . '/includes/Traits/Exclude_Password_Protected.php',
     'AdvancedQueryLoop\\Traits\\Exclude_Posts' => $baseDir . '/includes/Traits/Exclude_Posts.php',
     'AdvancedQueryLoop\\Traits\\Exclude_Taxonomies' => $baseDir . '/includes/Traits/Exclude_Taxonomies.php',
     'AdvancedQueryLoop\\Traits\\Include_Posts' => $baseDir . '/includes/Traits/Include_Posts.php',
